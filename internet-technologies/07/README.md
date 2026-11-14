@@ -31,7 +31,7 @@ data.db создаётся при запуске
 
 3. Схема обмена
 
-Браузер → fetch → Express → SQL → SQLite → JSON-ответ → обновление страницы.
+Браузер - fetch - Express - SQL - SQLite - JSON-ответ - обновление страницы.
 
 4. Маршруты API
 
