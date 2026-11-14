@@ -42,9 +42,9 @@ PATCH /api/tasks/1
 }
 
 4. 
-GET /api/tasks?done=true
+GET /api/tasks?done=true 
 
-Показывает выполненные задачи.
+Показывает выполненные задачи
 
 GET /api/tasks?q=лабораторную
 
