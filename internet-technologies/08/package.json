@@ -1,0 +1,16 @@
+{
+  "name": "lab-08-tasks",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ЛР8: поиск, фильтрация, сортировка и пагинация",
+  "scripts": {
+    "start": "node server.js",
+    "seed": "node seed.js"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "dependencies": {
+    "express": "^5.1.0"
+  }
+}
