@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Геометрические преобразования</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>Геометрические преобразования на плоскости</h1>
+  <div class="controls">
+    <label>tx <input id="tx" type="number" step="any" value="3"></label>
+    <label>ty <input id="ty" type="number" step="any" value="0"></label>
+    <label>sx <input id="sx" type="number" step="any" value="1"></label>
+    <label>sy <input id="sy" type="number" step="any" value="1"></label>
+    <label>Угол, ° <input id="angle" type="number" step="any" value="90"></label>
+    <label>cx <input id="cx" type="number" step="any" value="0"></label>
+    <label>cy <input id="cy" type="number" step="any" value="0"></label>
+  </div>
+  <div class="controls">
+    <label>Порядок <select id="order">
+      <option value="A">A: сначала поворот, затем перенос</option>
+      <option value="B">B: сначала перенос, затем поворот</option>
+    </select></label>
+    <button id="apply">Применить</button>
+    <button id="reset">Сброс</button>
+  </div>
+  <p id="message" role="alert"></p>
+  <canvas id="canvas" width="600" height="420"></canvas>
+  <p class="legend">Серый — исходный контур. Синий — преобразованный контур. Красный — центр преобразования. Ось Y направлена вниз.</p>
+  <h2>Итоговая матрица</h2>
+  <p id="formula"></p>
+  <table><tbody id="matrix"></tbody></table>
+  <h2>Координаты вершин</h2>
+  <table>
+    <thead><tr><th>Вершина</th><th>x исходный</th><th>y исходный</th><th>x новый</th><th>y новый</th></tr></thead>
+    <tbody id="vertices"></tbody>
+  </table>
+  <script src="app.js"></script>
+</body>
+</html>
