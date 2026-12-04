@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>3D-рендерер с Z-буфером</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>Программный 3D-рендерер с Z-буфером</h1>
+  <div class="controls">
+    <label>Модель <select id="model"><option value="cube">Куб</option><option value="pyramid">Пирамида</option></select></label>
+    <label>Режим <select id="mode"><option value="solid">Закрашенная модель</option><option value="wire">Каркас</option></select></label>
+    <label>Проекция <select id="projection"><option value="ortho">Ортографическая</option><option value="perspective">Перспективная</option></select></label>
+  </div>
+  <div class="controls">
+    <label>Угол X (°) <input id="angleX" type="number" step="1" value="0"></label>
+    <label>Угол Y (°) <input id="angleY" type="number" step="1" value="0"></label>
+    <label>Угол Z (°) <input id="angleZ" type="number" step="1" value="0"></label>
+  </div>
+  <div class="controls">
+    <label>Масштаб <input id="scale" type="number" min="0.1" max="5" step="0.1" value="1"></label>
+    <label>Расстояние tz <input id="distance" type="number" min="0" max="20" step="0.1" value="5"></label>
+    <label>Фокус f <input id="focal" type="number" min="10" max="1000" step="10" value="200"></label>
+  </div>
+  <div class="controls">
+    <button id="reset">Сброс</button>
+    <button id="play">Запуск вращения</button>
+  </div>
+  <div class="controls">
+    <label>Цвет первой грани <input id="colorA" type="color" value="#df6754"></label>
+    <label>Цвет второй грани <input id="colorB" type="color" value="#477ec9"></label>
+  </div>
+  <div class="controls">
+    <label><input id="overlap" type="checkbox"> Тест двух перекрывающихся треугольников</label>
+    <label><input id="reverse" type="checkbox"> Обратный порядок отрисовки</label>
+  </div>
+  <p id="message"></p>
+  <canvas id="canvas" width="600" height="400"></canvas>
+  <p id="status"></p>
+  <p id="overlapStatus"></p>
+  <h2>Координаты вершины</h2>
+  <label>Вершина <select id="vertex"></select></label>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Этап</th><th>x</th><th>y</th><th>z</th><th>w</th></tr></thead>
+      <tbody id="vertices"></tbody>
+    </table>
+  </div>
+  <h2>Матрица модели 4 × 4</h2>
+  <table><tbody id="matrix"></tbody></table>
+  <script src="app.js"></script>
+</body>
+</html>
