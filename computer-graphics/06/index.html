@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Отсечение многоугольников</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>Алгоритм Сазерленда–Ходжмана</h1>
+
+  <h2>Окно отсечения</h2>
+  <div class="inputs">
+    <label>xmin <input id="xmin" type="number" value="150"></label>
+    <label>xmax <input id="xmax" type="number" value="450"></label>
+    <label>ymin <input id="ymin" type="number" value="100"></label>
+    <label>ymax <input id="ymax" type="number" value="300"></label>
+  </div>
+
+  <h2>Обязательные тесты</h2>
+  <div class="controls">
+    <select id="test">
+      <option value="0">1. Полностью внутри</option>
+      <option value="1">2. Полностью снаружи</option>
+      <option value="2">3. Пересекает одну границу</option>
+      <option value="3">4. Пересекает две границы</option>
+      <option value="4">5. Пересекает все четыре границы</option>
+      <option value="5">6. Вершина на границе</option>
+      <option value="6">7. Ребро вдоль границы</option>
+      <option value="7">8. Невыпуклый многоугольник</option>
+      <option value="8">9. Пустой результат отсечения</option>
+    </select>
+    <button id="loadTest">Загрузить тест</button>
+    <button id="clip">Выполнить отсечение</button>
+  </div>
+
+  <p id="message" role="alert"></p>
+
+  <div class="controls">
+    <label>Этап
+      <select id="stage">
+        <option value="0">Исходный</option>
+        <option value="1">После LEFT</option>
+        <option value="2">После RIGHT</option>
+        <option value="3">После TOP</option>
+        <option value="4" selected>После BOTTOM</option>
+      </select>
+    </label>
+  </div>
+
+  <canvas id="canvas" width="600" height="400"></canvas>
+  <p class="legend">Серый — исходный контур. Чёрный — окно отсечения. Синий — многоугольник на выбранном этапе.</p>
+  <p id="result"></p>
+
+  <h2>Промежуточные результаты</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Этап</th><th>Число вершин</th><th>Координаты</th></tr>
+      </thead>
+      <tbody id="stepsBody"></tbody>
+    </table>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
