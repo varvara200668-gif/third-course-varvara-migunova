@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Список задач и склады — ЛР9</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main>
+    <h1>Список задач</h1>
+    <p>Лабораторная работа №9</p>
+
+    <form id="add-form">
+      <h2>Новая задача</h2>
+      <input id="title" placeholder="Название задачи" required>
+      <input id="description" placeholder="Описание (необязательно)">
+      <button type="submit">Добавить</button>
+    </form>
+
+    <section>
+      <h2>Поиск и фильтры</h2>
+      <div class="filters">
+        <label>Поиск по названию
+          <input id="search" placeholder="Например, отчёт">
+        </label>
+
+        <label>Статус
+          <select id="done-filter">
+            <option value="">Все задачи</option>
+            <option value="true">Выполненные</option>
+            <option value="false">Невыполненные</option>
+          </select>
+        </label>
+
+        <label>Сортировать по
+          <select id="sort">
+            <option value="id">ID</option>
+            <option value="title">Названию</option>
+            <option value="done">Выполнению</option>
+          </select>
+        </label>
+
+        <label>Направление
+          <select id="order">
+            <option value="asc">По возрастанию</option>
+            <option value="desc">По убыванию</option>
+          </select>
+        </label>
+
+        <label>Записей на странице
+          <select id="limit">
+            <option value="5">5</option>
+            <option value="10">10</option>
+            <option value="20">20</option>
+          </select>
+        </label>
+      </div>
+    </section>
+
+    <p id="message" role="status" aria-live="polite"></p>
+    <p id="total"></p>
+
+    <ul id="tasks"></ul>
+
+    <div class="pages">
+      <button id="prev" type="button">Назад</button>
+      <span id="page-info"></span>
+      <button id="next" type="button">Вперёд</button>
+    </div>
+    <h1>Перенос между складами</h1>
+    <section>
+      <h2>Остатки товаров</h2>
+      <ul id="inventory-list"></ul>
+      <p id="inventory-total"></p>
+    </section>
+
+    <form id="transfer-form">
+      <h2>Перенос товара</h2>
+      <label>Откуда <select id="from-id"></select></label>
+      <label>Куда <select id="to-id"></select></label>
+      <label>Количество <input id="quantity" type="number" min="1" step="1" required></label>
+      <button type="submit" disabled>Перенести</button>
+      <p id="transfer-message" role="status"></p>
+    </form>
+
+    <section>
+      <h2>История операций</h2>
+      <ul id="transfer-list"></ul>
+    </section>
+  </main>
+</body>
+</html>
