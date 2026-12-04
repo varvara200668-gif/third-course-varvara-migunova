@@ -1,0 +1,16 @@
+{
+  "name": "lab-09-tasks",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ЛР9: транзакции SQLite",
+  "scripts": {
+    "start": "node server.js",
+    "seed": "node seed.js"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "dependencies": {
+    "express": "^5.1.0"
+  }
+}
