@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Заполнение областей</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>Заполнение областей</h1>
+  <div class="controls">
+    <label>Многоугольник
+      <select id="polygon">
+        <option value="0">Прямоугольник</option>
+        <option value="1">Треугольник</option>
+        <option value="2">Выпуклый пятиугольник</option>
+        <option value="3" selected>Невыпуклый многоугольник</option>
+      </select>
+    </label>
+    <label>Метод
+      <select id="algorithm">
+        <option value="flood">Flood Fill</option>
+        <option value="scanline">Scanline Fill</option>
+      </select>
+    </label>
+    <label><input id="open" type="checkbox"> Разрыв контура</label>
+  </div>
+  <div class="controls">
+    <button id="fill">Заполнить</button>
+    <button id="reset">Сброс</button>
+    <label>Шаг Flood Fill <input id="step" type="range" min="0" max="0" value="0"><span id="step-info">0 / 0</span></label>
+  </div>
+  <p id="seed-info"></p>
+  <canvas id="canvas" width="600" height="450"></canvas>
+  <p class="legend">Чёрный — контур, синий — заполнение, красный — стартовая точка, оранжевая линия — выбранная строка Scanline.</p>
+  <p id="result"></p>
+  <h2>Таблица одной строки</h2>
+  <label>y <input id="scan-y" type="number" min="0" max="29" step="1" value="18"></label>
+  <table>
+    <thead><tr><th>y</th><th>Пересечения X</th><th>Интервалы заполнения</th></tr></thead>
+    <tbody id="intersections"></tbody>
+  </table>
+  <h2>Обязательные тесты</h2>
+  <div class="controls">
+    <select id="test">
+      <option value="0">1. Прямоугольник</option>
+      <option value="1">2. Треугольник</option>
+      <option value="2">3. Выпуклый пятиугольник</option>
+      <option value="3">4. Невыпуклый многоугольник</option>
+      <option value="4">5. Горизонтальное ребро</option>
+      <option value="5">6. Строка через вершину</option>
+      <option value="6">7. Старт внутри</option>
+      <option value="7">8. Старт снаружи</option>
+      <option value="8">9. Незамкнутый контур</option>
+    </select>
+    <button id="load-test">Загрузить тест</button>
+  </div>
+  <h2>Сравнение методов</h2>
+  <button id="compare">Сравнить (5 серий по 200 запусков)</button>
+  <p id="compare-info"></p>
+  <table>
+    <thead><tr><th>Метод</th><th>Закрашено пикселей</th><th>Шаги за запуск</th><th>Среднее время серии, мс</th></tr></thead>
+    <tbody id="comparison"></tbody>
+  </table>
+  <table>
+    <thead><tr><th>Серия</th><th>Flood Fill, мс</th><th>Scanline, мс</th></tr></thead>
+    <tbody id="times"></tbody>
+  </table>
+  <script src="app.js"></script>
+</body>
+</html>
